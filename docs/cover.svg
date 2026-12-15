@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">UPChat Analytics</title><desc id="desc">Da conversa ao indicador.. Ilustração de capa do projeto.</desc>
+<rect width="1200" height="360" fill="#f4f1e8"/>
+<rect x="16" y="16" width="1168" height="328" fill="none" stroke="#d4d0c4"/>
+<rect x="40" y="40" width="300" height="280" fill="#64436d"/>
+<path d="M78 92H226V174H138L104 201V174H78Z" fill="#f4f1e8"/><path d="M166 159H299V235H271V258L241 235H166Z" fill="#c9b6cf"/><path d="M102 118H198M102 140H172" stroke="#64436d" stroke-width="6"/><path d="M195 210V192M225 210V178M255 210V188" stroke="#64436d" stroke-width="10"/><text x="68" y="294" fill="#f4f1e8" font-family="monospace" font-size="11" letter-spacing="1">DADOS FICTÍCIOS</text>
+<g fill="#252820"><text x="390" y="88" font-family="monospace" font-size="15" letter-spacing="3">ATENDIMENTO / ANÁLISE</text>
+<text x="386" y="171" font-family="Georgia,serif" font-size="57">UPChat Analytics</text>
+<text x="390" y="219" font-family="Arial,sans-serif" font-size="22" fill="#5d665f">Da conversa ao indicador.</text>
+<path d="M390 258H1138" stroke="#d4d0c4"/><text x="390" y="292" font-family="monospace" font-size="14" letter-spacing="1" fill="#5d665f">CARLOS HENRIQUE  /  PROJETOS</text></g></svg>
