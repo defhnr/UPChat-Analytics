@@ -1,12 +1,16 @@
 <h1 align="center">UPChat Analytics</h1>
 <p align="center"><strong>Da conversa ao indicador.</strong><br>Um laboratório de análise de atendimentos, canais e resultados comerciais.</p>
-<p align="center"><a href="docs/CASE_STUDY.md">Estudo de caso e regras</a> · <a href="https://github.com/defhnr">Portfólio de Carlos Henrique</a></p>
+<p align="center"><a href="https://defhnr.github.io/UPChat-Analytics/"><strong>Abrir demonstração</strong></a> · <a href="docs/CASE_STUDY.md">Estudo de caso e regras</a> · <a href="https://github.com/defhnr">Portfólio de Carlos Henrique</a></p>
 
 [![Verificações](https://github.com/defhnr/UPChat-Analytics/actions/workflows/checks.yml/badge.svg)](https://github.com/defhnr/UPChat-Analytics/actions/workflows/checks.yml)
 
 Um atendimento pode começar no bot, continuar com uma pessoa e terminar sem confirmação de venda. Contar todas as conversas como atendimentos humanos ou todas as intenções de contratação como vendas muda a leitura da operação.
 
 Este projeto organiza essa análise com **regras explícitas, filtros e um resumo que pode ser conferido**. A edição pública usa somente dados inventados e não exige conta, chave de API ou acesso ao UPChat.
+
+## Explorar no navegador
+
+**[Abrir o painel de demonstração](https://defhnr.github.io/UPChat-Analytics/)** — sem instalação, com amostra fictícia e processamento local dos arquivos importados.
 
 ## Explorar localmente
 
