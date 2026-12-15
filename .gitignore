@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+*.log
+*.zip
+*.rar
+*.xlsx
+entradas/
+exportacoes/
+saidas/
+*.txt
+*.json
+!package.json
+!package-lock.json

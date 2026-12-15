@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Laboratório de análise de atendimentos: motivos, canais, cidades e resultados comerciais com regras auditáveis e dados fictícios.">
+<title>UPChat Analytics — Laboratório de atendimentos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#principal">Ir para os indicadores</a>
+<header class="topo"><div class="container topolinha"><a class="marca" href="./">ATENDIMENTOS<span>/ LAB</span></a><span class="selo" id="tipoFonte">DADOS FICTÍCIOS</span></div></header>
+<main class="container" id="principal">
+<section class="abertura"><div><p class="rotulo">UPCHAT ANALYTICS</p><h1>Da conversa<br>ao indicador.</h1><p class="subtitulo">Motivos de contato, canais e resultados comerciais.<br>Uma leitura do atendimento com regras que você pode conferir.</p></div><div class="acoes"><button class="primario" id="importar">Importar JSON normalizado</button><input id="arquivo" type="file" accept=".json,application/json" hidden><button id="demo">Restaurar amostra fictícia</button><button id="baixarAmostra">Baixar exemplo JSON</button><a href="https://github.com/defhnr/UPChat-Analytics/blob/main/docs/CASE_STUDY.md" target="_blank" rel="noreferrer">Regras e formato do arquivo ↗</a></div></section>
+<p class="mensagem" id="estado" role="status" aria-live="polite">Carregando a amostra fictícia…</p>
+<noscript><p>Ative o JavaScript para explorar o laboratório.</p></noscript>
+<section class="filtros" aria-label="Filtros de análise"><label>Mês de início<select id="periodo"><option value="">Todos os meses</option></select></label><label>Canal<select id="canal"><option value="">Todos os canais</option></select></label><label>Cidade informada<select id="cidade"><option value="">Todas as cidades</option></select></label><button id="limpar">Limpar filtros</button><button id="csv">Baixar resumo CSV</button></section>
+<section class="kpis" aria-label="Indicadores do recorte">
+<article><p>Atendimentos analisados</p><strong id="total">—</strong><small>Participação de cliente ou atendente</small></article>
+<article><p>Vendas confirmadas</p><strong id="confirmadas">—</strong><small>Conforme informação do arquivo</small></article>
+<article><p>Registros comerciais</p><strong id="comerciais">—</strong><small>Com categoria comercial informada</small></article>
+<article class="kpi-destaque"><p>Confirmação declarada</p><strong id="taxa">—</strong><small>Confirmadas ÷ registros comerciais</small></article>
+</section>
+<p class="nota-recorte" id="notaRecorte">Os indicadores abaixo acompanham os filtros.</p>
+<div class="grade">
+<section class="painel motivos"><div class="titulo-painel"><div><p class="rotulo">01 / DEMANDA</p><h2>O que trouxe o cliente?</h2></div><span class="contador" id="revisao"></span></div><p class="ajuda">Primeira demanda explícita do cliente. Casos sem evidência ficam para revisão.</p><ol class="barras" id="motivos"></ol></section>
+<section class="painel"><div class="titulo-painel"><div><p class="rotulo">02 / ORIGEM</p><h2>Por onde chegou?</h2></div></div><div class="composicao"><div class="rosca" id="rosca" aria-hidden="true"><span id="totalRosca"></span></div><ul class="legenda" id="canais"></ul></div><p class="ajuda">O canal vem do arquivo. Uma origem genérica “API” permanece não informada.</p></section>
+<section class="painel"><div class="titulo-painel"><div><p class="rotulo">03 / ACOMPANHAMENTO</p><h2>Resultados comerciais</h2></div></div><ol class="barras" id="desfechos"></ol><p class="ajuda">Intenção de contratar ou agendamento não confirma venda. A categoria precisa estar informada no arquivo.</p><h3>Motivos de não fechamento</h3><ol class="barras compactas" id="naoFechadas"></ol></section>
+<section class="painel"><div class="titulo-painel"><div><p class="rotulo">04 / RECORRÊNCIA</p><h2>Volume no tempo</h2></div></div><ol class="barras" id="meses"></ol><p class="ajuda">Agrupamento pelo início do atendimento, no fuso da Bahia.</p><h3>Participação na conversa</h3><ol class="barras compactas" id="participacao"></ol></section>
+<section class="painel cidades"><div class="titulo-painel"><div><p class="rotulo">05 / LOCALIDADE</p><h2>Cidades informadas</h2></div></div><ol class="barras" id="cidades"></ol><p class="ajuda">A cidade não é inferida pelo texto, telefone ou canal.</p></section>
+</div>
+<section class="qualidade" aria-labelledby="qualidadeTitulo"><div><p class="rotulo">ANTES DOS FILTROS</p><h2 id="qualidadeTitulo">Qualidade do arquivo</h2><p>Estas contagens se referem ao arquivo inteiro. Duplicidades conflitantes ficam fora da análise até revisão.</p></div><dl id="qualidade"></dl><details id="detalhesQualidade"><summary>Conferir inconsistências</summary><ul id="inconsistencias"></ul></details></section>
+<section class="painel tabela-painel"><div class="titulo-painel"><div><p class="rotulo">REGISTROS DO RECORTE</p><h2>De onde vêm os números</h2></div><span class="contador" id="contagemTabela"></span></div><div class="rolagem"><table><thead><tr><th scope="col">ID</th><th scope="col">Início</th><th scope="col">Canal / cidade</th><th scope="col">Participação</th><th scope="col">Motivo / origem da classificação</th><th scope="col">Resultado informado</th></tr></thead><tbody id="registros"></tbody></table></div><nav class="paginacao" aria-label="Páginas de registros"><button id="anterior">Anterior</button><span id="pagina"></span><button id="proxima">Próxima</button></nav></section>
+<details class="leitura"><summary>Como ler este laboratório</summary><p>“Confirmação declarada” usa apenas vendas confirmadas, negociações sem confirmação e não fechadas. Casos não comerciais ou sem resultado informado ficam fora desse denominador. Sem registros comerciais, a taxa aparece indisponível.</p><p>A classificação textual é uma sugestão por regras, não uma avaliação automática de qualidade do atendente. Anexos não são transcritos e podem exigir revisão.</p><p>O arquivo importado é processado nesta aba. O resumo CSV contém contagens agregadas; mensagens não são exportadas.</p></details>
+</main>
+<footer class="container rodape"><span>Projeto de <a href="https://github.com/defhnr">Carlos Henrique</a></span><a href="https://github.com/defhnr/UPChat-Analytics">Código, testes e documentação ↗</a></footer>
+<script type="module" src="src/app.mjs"></script>
+</body></html>

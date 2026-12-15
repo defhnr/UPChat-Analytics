@@ -1,0 +1,11 @@
+{
+  "name": "upchat-analytics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/analise.mjs && node --check src/app.mjs && node --check data/demo.mjs"
+  },
+  "engines": {"node": ">=22"}
+}
